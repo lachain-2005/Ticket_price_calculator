@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Ticket Booking Process</title>
+
+<style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f4f4f4;
+    }
+
+    .container {
+      width: 350px;
+      margin: 80px auto;
+      padding: 30px;
+      background-color: #ffffff;
+      border-radius: 8px;
+    }
+
+    h2 {
+      text-align: center;
+    }
+
+    input {
+      width: 100%;
+      padding: 8px;
+      margin-bottom: 10px;
+      box-sizing: border-box;
+    }
+
+    button {
+      width: 100%;
+      padding: 10px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+    h3 {
+      margin-bottom: 6px;
+    }
+</style>
+</head>
+
+<body>
+<div class="container">
+<h2>Ticket Booking Process</h2>
+
+Customer's name: <input id="name" type="text">
+Movie one ticket purchased: <input id="movie1" type="number">
+Price per ticket: <input id="price1" type="number">
+Movie Two Ticket purchased: <input id="movie2" type="number">
+Price per ticket: <input id="price2" type="number">
+
+<br><br>
+
+<button onclick="calculate()">Calculate</button>
+<h3 id="result"></h3>
+</div>
+<script>
+
+function calculate(){
+    let name = document.getElementById("name").value;
+    let movie1 = Number(document.getElementById("movie1").value);
+    let price1= Number(document.getElementById("price1").value);
+    let movie2= Number(document.getElementById("movie2").value);
+    let price2 = Number(document.getElementById("price2").value);
+
+    let total_1 = movie1*price1;
+    let total_2 = movie2*price2;
+
+    let total = total_1 + total_2;
+    let discount = 0;
+
+    if (total>=700){discount=total*0.1;}
+    else {discount=0;}
+
+    let final= total-discount;
+
+    document.getElementById("result").innerHTML =
+        "Customer: " +name+"<br> Total ticket cost: "+total+"<br> Discount Amount: "+discount+"<br> Amount Payable: "+final;
+}
+
+</script>
+
+</body>
+</html>
